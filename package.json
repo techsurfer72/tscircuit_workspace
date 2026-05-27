@@ -1,0 +1,25 @@
+{
+  "name": "esp32-c3-supermini",
+  "version": "1.0.0",
+  "description": "ESP32-C3-SuperMini module symbol and footprint for tscircuit",
+  "type": "module",
+  "scripts": {
+    "export:sch": "bunx tsci export index.tsx -f schematic-svg -o generated/schematic.svg",
+    "export:pcb": "bunx tsci export index.tsx -f pcb-svg -o generated/pcb.svg",
+    "export:json": "bunx tsci export index.tsx -f json -o generated/circuit.json",
+    "export:kicad": "bunx tsci export index.tsx -f kicad_zip -o generated/kicad.zip",
+    "build": "tsci build index.tsx --all-images",
+    "export:all": "mkdir -p generated && bun run export:sch && bun run export:pcb && bun run export:json",
+    "dev": "PATH=$HOME/.bun/bin:$PATH bunx tsci dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tscircuit/core": "latest",
+    "circuit-to-svg": "latest"
+  },
+  "devDependencies": {
+    "@tscircuit/cli": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}
